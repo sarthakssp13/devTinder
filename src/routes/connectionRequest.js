@@ -12,9 +12,6 @@ connectionRequestRouter.post('/request/send/:status/:toUserId',userAuth,async(re
         const connectionType = req.params.status
 
         const isUserExist = await User.findOne({_id: toUserId})
-        console.log(toUserId===fromUserId)
-        console.log(toUserId)
-        console.log(fromUserId)
 
         if(!isUserExist || toUserId===fromUserId){
             throw new Error("Not a valid User ID")

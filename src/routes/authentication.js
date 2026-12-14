@@ -6,7 +6,6 @@ const authRouter = express.Router()
 
 authRouter.post('/signup', async(req,res)=>{
      try{
-            console.log(req.body)
             validateSignupData(req);
     
             const {firstName, lastName, emailId, password} = req.body

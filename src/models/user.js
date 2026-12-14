@@ -66,7 +66,6 @@ const userSchema = new mongoose.Schema({
 })
 userSchema.methods.getJwtToken =  async function(){
     const token = jwt.sign({_id: this._id},'$ecret@keY',{expiresIn: '7d'})
-    console.log(token)
     return token
 }
 userSchema.methods.isPasswordValid = async function(userInputPassword){
