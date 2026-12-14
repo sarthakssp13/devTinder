@@ -7,7 +7,6 @@ const userAuth = async (req,res,next)=>{
             throw new Error("Token Not Found")
         }
         const tokenData = await jwt.verify(req.cookies.token,'$ecret@keY')
-        console.log("tokendata: ",tokenData)
         const userId = tokenData._id
         const user = await User.findById(userId)
         if(!user){

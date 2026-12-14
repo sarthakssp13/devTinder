@@ -16,4 +16,12 @@ function validateSignupData (req) {
     }
 }
 
-module.exports = {validateSignupData}
+function validateProfileUpdateData(req){
+    const editableFields = ["firstName","lastName","age","gender","skills","photoUrl","description"]
+    const isUpdateAllowed = Object.keys(req.body).every((key)=>{
+        return editableFields.includes(key)
+    })
+    return isUpdateAllowed
+}
+
+module.exports = {validateSignupData,validateProfileUpdateData}

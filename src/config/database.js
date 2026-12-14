@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 
 const connectToDb = async ()=>{
-    await mongoose.connect('mongodb+srv://sarthakssp13:ssp13112000@namestenode.nay3zxz.mongodb.net/devTinder?appName=NamesteNode')
+    await mongoose.connect('mongodb+srv://sarthakssp13:sarthakssp13@namestenode.nay3zxz.mongodb.net/devTinder?appName=NamesteNode')
 }
 
 module.exports={connectToDb}
