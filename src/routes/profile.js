@@ -8,7 +8,7 @@ const profileRouter = express.Router()
 profileRouter.get('/profile/view',userAuth, async(req,res)=>{
     try{
         const user = req.authorizedUser
-        res.send(user)
+        res.json({data: user})
     }
     catch{
         res.send("Some Error has occured!")
@@ -27,7 +27,7 @@ profileRouter.patch('/profile/edit',userAuth,async (req,res)=>{
             const user = await User.findByIdAndUpdate(userId,req.body,{new:true,runValidators: true})
             res.json({
                 message: `Dear user ${req.authorizedUser.firstName}. Your Details have been updated. Pease find the new details`,
-                userData: user
+                data: user
             })
         }
     }

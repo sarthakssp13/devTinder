@@ -4,7 +4,7 @@ const User = require('../models/user')
 const userAuth = async (req,res,next)=>{
     try{
         if(!req.cookies.token){
-            throw new Error("Token Not Found")
+            return res.status(401).send("Unauthorized Access. Please Login")
         }
         const tokenData = await jwt.verify(req.cookies.token,'$ecret@keY')
         const userId = tokenData._id

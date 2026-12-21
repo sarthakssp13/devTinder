@@ -32,15 +32,15 @@ authRouter.post('/login', async (req,res)=>{
     try{
         let user = await User.findOne({emailId: emailId})
         if(!user){
-        throw new Error("Invalid Credentials")  
+            res.status(401).json({"ERROR": "Invalid Credentials"})
         }
         let isValidPass =  await user.isPasswordValid(password)
         if(!isValidPass){
-            throw new Error("Invalid Credentials")
+            res.status(401).json({"ERROR": "Invalid Credentials"})
         }
         const token = await user.getJwtToken()
         res.cookie('token',token)
-        res.send("User Logged In!!")
+        res.send({data: user})
     }
     catch(err){
         res.send(err.message)

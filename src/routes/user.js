@@ -16,7 +16,7 @@ userRouter.get('/user/requests/received',userAuth,async(req,res)=>{
             "fromUserId","firstName lastName photoUrl age gender description skills"
         )
         if(!AllReceivedConnectionRequests|| AllReceivedConnectionRequests.length === 0){
-            return res.status(400).json({message: "No Connection Request Found"})
+            return res.status(404).json({message: "No Connection Request Found"})
         }
         res.status(200).json({
             message: "Connection Requests Found",
