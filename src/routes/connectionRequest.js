@@ -2,6 +2,7 @@ const express = require('express')
 const {userAuth} = require('../auth/userAuth')
 const ConnectionRequest = require('../models/connectionRequest')
 const User = require('../models/user')
+const sendEmail = require('../utilities/sendEmail')
 
 const connectionRequestRouter = express.Router()
 
@@ -36,6 +37,11 @@ connectionRequestRouter.post('/request/send/:status/:toUserId',userAuth,async(re
             connectionType
         })
         await connectionRequest.save()
+
+        console.log("Before sending email")
+        const emailResponse = await sendEmail.run()
+        console.log(emailResponse)
+
         res.send("Connection Request Sent Successfully")
     }
     catch(e){

@@ -6,7 +6,7 @@ const userAuth = async (req,res,next)=>{
         if(!req.cookies.token){
             return res.status(401).send("Unauthorized Access. Please Login")
         }
-        const tokenData = await jwt.verify(req.cookies.token,'$ecret@keY')
+        const tokenData = await jwt.verify(req.cookies.token,process.env.JWT_SECRET)
         const userId = tokenData._id
         const user = await User.findById(userId)
         if(!user){

@@ -1,3 +1,5 @@
+require("dotenv").config()
+
 const express = require('express');
 const { connectToDb } = require('./config/database')
 const cookieParser = require('cookie-parser')
@@ -6,6 +8,8 @@ const profileRouter = require('./routes/profile')
 const connectionRequestRouter = require('./routes/connectionRequest')
 const userRouter = require('./routes/user')
 const cors = require('cors')
+
+const PORT = process.env.PORT || 3000
 
 const app = express();
 app.use(cors({
@@ -23,8 +27,8 @@ app.use('/',userRouter)
 connectToDb()
 .then(()=>{
     console.log("Successfully Connected to MongoDb Database")
-    app.listen(3000, ()=>{
-        console.log("Listening on port 3000")
+    app.listen(PORT, ()=>{
+        console.log("Listening on port ",PORT)
     });
 })
 .catch(()=>{
